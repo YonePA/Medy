@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz MedY</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d0d1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+/* ===== BODY E LAYOUT ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0d0d1a, #1a1a2e);
+    color: #fff;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: rgba(20,20,40,0.95);
+    padding: 30px 35px;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+h1, h2 { margin-bottom: 20px; letter-spacing: 1px; }
+
+input, select, button {
+    margin: 10px 0;
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+input, select { width: 80%; }
+
+button {
+    cursor: pointer;
+    background: #1e90ff;
+    color: #fff;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(30,144,255,0.5);
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(30,144,255,0.8);
+}
+
+.answer {
+    display: block;
+    margin: 12px 0;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.answer:hover { background: rgba(30,144,255,0.2); transform: scale(1.02); }
+
+.answer.correct { background-color: #28a745 !important; color: #fff; border: 1px solid #28a745; box-shadow: 0 0 10px #28a745; }
+.answer.wrong { background-color: #dc3545 !important; color: #fff; border: 1px solid #dc3545; box-shadow: 0 0 10px #dc3545; }
+
+#timer { margin-top: 15px; font-weight: bold; font-size: 18px; }
+
+#footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 6px 0;
+    background: rgba(20,20,40,0.95);
+    font-size: 14px;
+    color: #aaa;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+#infoMessage { margin-top: 10px; color: #ff9800; }
+
+</style>
+</head>
+<body>
+
+<div class="container" id="startScreen">
+    <h1>TESTE SEUS CONHECIMENTOS</h1>
+    <label for="playerName">Qual seu nome?</label><br>
+    <input type="text" id="playerName" placeholder="Digite seu nome"><br>
+
+    <label for="questionCount">Quantidade de perguntas:</label><br>
+    <select id="questionCount">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+    </select><br>
+
+    <label for="timerSelect">Cronômetro:</label><br>
+    <select id="timerSelect">
+        <option value="20">20s</option>
+        <option value="10">10s</option>
+        <option value="5">5s</option>
+    </select><br>
+
+    <label for="soundToggle">Som:</label>
+    <input type="checkbox" id="soundToggle" checked><br><br>
+
+    <button id="startBtn">Iniciar Quiz</button>
+    <button id="infoBtn">Informações</button>
+    <div id="infoMessage"></div>
+</div>
+
+<div class="container" id="quizContainer" style="display:none;">
+    <h2 id="questionText"></h2>
+    <div id="answers"></div>
+    <div id="timer">Tempo: <span id="timeLeft"></span>s</div>
+</div>
+
+<div class="container" id="resultContainer" style="display:none;">
+    <h2>Resultado</h2>
+    <p id="score"></p>
+    <button id="restartBtn">Recomeçar</button>
+</div>
+
+<div id="footer">Developer by Yone Aguiar</div>
+
+<audio id="correctSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+<audio id="wrongSound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js');
+  });
+}
+</script>
+</body>
+</html>
